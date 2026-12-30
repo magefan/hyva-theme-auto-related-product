@@ -79,8 +79,8 @@ class ProductList
      */
     public function afterGetCrosssellItems($subject, $result)
     {
-        $template = $this->layout->createBlock(Template::class);
-        $result = $this->relatedItemsProcessor->execute($template, $result, 'cart_into_crossSell');
+        $block = $this->layout->getBlock('crosssell') ?: $this->layout->createBlock(Template::class);
+        $result = $this->relatedItemsProcessor->execute($block, $result, 'cart_into_crossSell');
 
         if (!is_array($result) && method_exists($result, 'getItems')) {
             $result = $result->getItems();
